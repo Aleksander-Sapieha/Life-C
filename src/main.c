@@ -19,6 +19,43 @@
 #define CLEAR "clear"
 #endif
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
+#include <sys/stat.h>
+
+#ifdef _WIN32
+#include <direct.h>
+#define MKDIR(path) _mkdir(path)
+#else
+#define MKDIR(path) mkdir(path, 0755)
+#endif
+
+void getSavePath(char *path, size_t size) {
+    const char *home;
+
+#ifdef _WIN32
+    home = getenv("LOCALAPPDATA");
+    if (home == NULL) home = getenv("USERPROFILE");
+
+    snprintf(path, size, "%s\\LifeSim", home);
+#else
+    home = getenv("XDG_DATA_HOME");
+
+    if (home != NULL && home[0] != '\0') {
+        snprintf(path, size, "%s/life-c", home);
+    } else {
+        home = getenv("HOME");
+        snprintf(path, size, "%s/.local/share/life-c", home);
+    }
+#endif
+
+    MKDIR(path);
+}
+
+FILE *sav;
+
 typedef struct {
     char name[100];
     int age;
@@ -36,6 +73,8 @@ typedef struct {
 void clearScreen(void) {
     system(CLEAR);
 }
+
+#define SAVE_PATH getSavePath()
 
 Player createPlayer(const char *name) {
     Player p;
@@ -83,6 +122,54 @@ void clampStats(Player *p) {
     if (p->health < 0) p->health = 0;
     if (p->happiness < 0) p->happiness = 0;
     if (p->social < 0) p->social = 0;
+}
+
+void saveGame(Player *player) {
+    char directory[1024];
+    char path[1100];
+
+    getSavePath(directory, sizeof(directory));
+
+#ifdef _WIN32
+    snprintf(path, sizeof(path), "%s\\save.dat", directory);
+#else
+    snprintf(path, sizeof(path), "%s/save.dat", directory);
+#endif
+
+    FILE *file = fopen(path, "wb");
+
+    if (file == NULL) {
+        perror("Save failed");
+        return;
+    }
+
+    fwrite(player, sizeof(Player), 1, file);
+    fclose(file);
+}
+
+bool loadGame(Player *player) {
+    char directory[1024];
+    char path[1100];
+
+    getSavePath(directory, sizeof(directory));
+
+#ifdef _WIN32
+    snprintf(path, sizeof(path), "%s\\save.dat", directory);
+#else
+    snprintf(path, sizeof(path), "%s/save.dat", directory);
+#endif
+
+    FILE *file = fopen(path, "rb");
+
+    if (file == NULL) {
+        return false;
+    }
+
+    bool success = fread(player, sizeof(Player), 1, file) == 1;
+
+    fclose(file);
+
+    return success;
 }
 
 void randomEvent(Player *p) {
@@ -135,6 +222,7 @@ void chooseAction(Player *p) {
     printf("5. Look for a job\n");
     printf("6. Buy a house\n");
     printf("7. Have a child\n");
+    printf("8. Save game\n");
 
     scanf("%d", &choice);
 
@@ -236,6 +324,11 @@ void chooseAction(Player *p) {
                 printf("You must be married to have a child.\n");
             }
             break;
+        
+        case 8:
+            clearScreen();
+            saveGame(p);
+            break;
 
         default:
             clearScreen();
@@ -249,15 +342,20 @@ void chooseAction(Player *p) {
 int main(void) {
     char playerName[100];
 
-    srand((unsigned int)time(NULL));
+    Player player;
 
-    printf("Enter your name: ");
+    if (!loadGame(&player)) {
+        printf("No save found. Creating new player!\n");
+        printf("Enter your name: ");
 
-    if (scanf("%99s", playerName) != 1) {
-        return 1;
+        if (scanf("%99s", playerName) != 1) {
+            return 1;
+        }
+
+        player = createPlayer(playerName);
     }
 
-    Player player = createPlayer(playerName);
+    srand((unsigned int)time(NULL));
 
     while (isAlive(&player) && player.age <= 100) {
         showStatus(&player);
@@ -272,6 +370,7 @@ int main(void) {
         }
 
         player.age++;
+        saveGame(&player);
     }
 
     printf("\nGame Over! %s lived until age %d.\n",
