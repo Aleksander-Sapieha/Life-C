@@ -7,170 +7,17 @@
 **  Aleksander Sapieha (sourceguy68@gmail.com)
 */
 
+#include "player.h"
+#include "utils.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
 #include <time.h>
-
-#ifdef _WIN64
-#define CLEAR "cls"
-#else
-#define CLEAR "clear"
-#endif
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <stdbool.h>
 #include <sys/stat.h>
 
-#ifdef _WIN32
-#include <direct.h>
-#define MKDIR(path) _mkdir(path)
-#else
-#define MKDIR(path) mkdir(path, 0755)
-#endif
 
-void getSavePath(char *path, size_t size) {
-    const char *home;
-
-#ifdef _WIN32
-    home = getenv("LOCALAPPDATA");
-    if (home == NULL) home = getenv("USERPROFILE");
-
-    snprintf(path, size, "%s\\LifeSim", home);
-#else
-    home = getenv("XDG_DATA_HOME");
-
-    if (home != NULL && home[0] != '\0') {
-        snprintf(path, size, "%s/life-c", home);
-    } else {
-        home = getenv("HOME");
-        snprintf(path, size, "%s/.local/share/life-c", home);
-    }
-#endif
-
-    MKDIR(path);
-}
-
-FILE *sav;
-
-typedef struct {
-    char name[100];
-    int age;
-    int health;
-    int happiness;
-    int money;
-    int social;
-    char job[50];
-    bool married;
-    int children;
-    bool ownsHouse;
-    bool retired;
-} Player;
-
-void clearScreen(void) {
-    system(CLEAR);
-}
-
-#define SAVE_PATH getSavePath()
-
-Player createPlayer(const char *name) {
-    Player p;
-
-    snprintf(p.name, sizeof(p.name), "%s", name);
-    p.age = 18;
-    p.health = 100;
-    p.happiness = 50;
-    p.money = 100;
-    p.social = 50;
-    strcpy(p.job, "Unemployed");
-    p.married = false;
-    p.children = 0;
-    p.ownsHouse = false;
-    p.retired = false;
-
-    return p;
-}
-
-void showStatus(Player *p) {
-    printf("Life: C Edition v1.0.0");
-    printf("\n--- Status ---\n");
-    printf("Name: %s\n", p->name);
-    printf("Age: %d\n", p->age);
-    printf("Health: %d\n", p->health);
-    printf("Happiness: %d\n", p->happiness);
-    printf("Money: $%d\n", p->money);
-    printf("Social: %d\n", p->social);
-    printf("Job: %s\n", p->job);
-    printf("Married: %s\n", p->married ? "Yes" : "No");
-    printf("Children: %d\n", p->children);
-    printf("Owns House: %s\n", p->ownsHouse ? "Yes" : "No");
-    printf("Retired: %s\n", p->retired ? "Yes" : "No");
-}
-
-bool isAlive(Player *p) {
-    return p->health > 0 && p->happiness > 0;
-}
-
-void clampStats(Player *p) {
-    if (p->health > 100) p->health = 100;
-    if (p->happiness > 100) p->happiness = 100;
-    if (p->social > 100) p->social = 100;
-
-    if (p->health < 0) p->health = 0;
-    if (p->happiness < 0) p->happiness = 0;
-    if (p->social < 0) p->social = 0;
-}
-
-void saveGame(Player *player) {
-    char directory[1024];
-    char path[1100];
-
-    getSavePath(directory, sizeof(directory));
-
-#ifdef _WIN32
-    snprintf(path, sizeof(path), "%s\\save.dat", directory);
-#else
-    snprintf(path, sizeof(path), "%s/save.dat", directory);
-#endif
-
-    FILE *file = fopen(path, "wb");
-
-    if (file == NULL) {
-        perror("Save failed");
-        return;
-    }
-
-    fwrite(player, sizeof(Player), 1, file);
-    fclose(file);
-}
-
-bool loadGame(Player *player) {
-    char directory[1024];
-    char path[1100];
-
-    getSavePath(directory, sizeof(directory));
-
-#ifdef _WIN32
-    snprintf(path, sizeof(path), "%s\\save.dat", directory);
-#else
-    snprintf(path, sizeof(path), "%s/save.dat", directory);
-#endif
-
-    FILE *file = fopen(path, "rb");
-
-    if (file == NULL) {
-        return false;
-    }
-
-    bool success = fread(player, sizeof(Player), 1, file) == 1;
-
-    fclose(file);
-
-    return success;
-}
 
 void randomEvent(Player *p) {
     int event = rand() % 5;

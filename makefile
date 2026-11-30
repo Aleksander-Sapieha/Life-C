@@ -1,6 +1,6 @@
 C=gcc
 CW=i686-w64-mingw32-gcc
-CSRC=src/main.c
+CSRC=src/main.c src/player.c src/save.c src/utils.c
 COUTW=build-windows/life-c.exe
 COUTLF=life-c
 COUTL=build-linux/${COUTLF}
