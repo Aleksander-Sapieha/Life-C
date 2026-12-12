@@ -34,7 +34,7 @@ Player createPlayer(const char *name) {
 }
 
 void showStatus(Player *p) {
-    println("Life: C Edition v1.0.0");
+    println("Life: C Edition");
     lnprintln("--- Status ---");
     println("Name: ", p->name);
     println("Age: ", p->age);

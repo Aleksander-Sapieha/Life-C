@@ -20,6 +20,4 @@
 
 void getSavePath(char *path, size_t size);
 
-void clearScreen(void);
-
 #endif // _UTILS_H

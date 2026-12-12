@@ -81,7 +81,3 @@ void getSavePath(char *path, size_t size) {
 
     createDirectoryPath(path);
 }
-
-void clearScreen(void) {
-    system(CLEAR);
-}
