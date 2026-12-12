@@ -12,7 +12,7 @@
 #include "save.h"
 #include "utils.h"
 
-// Standard headers
+// Standard headers and other dependencies
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
