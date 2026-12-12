@@ -17,6 +17,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <sourceguy/print.h>
 
 
 
@@ -25,32 +26,32 @@ void randomEvent(Player *p) {
 
     switch (event) {
         case 0:
-            printf("You found a small gift! Money +10, Happiness +5\n");
+            println("You found a small gift! Money +10, Happiness +5");
             p->money += 10;
             p->happiness += 5;
             break;
 
         case 1:
-            printf("You caught a cold. Health -10, Happiness -5\n");
+            println("You caught a cold. Health -10, Happiness -5");
             p->health -= 10;
             p->happiness -= 5;
             break;
 
         case 2:
-            printf("Your friend invited you out. Social +10, Happiness +10, Money -5\n");
+            println("Your friend invited you out. Social +10, Happiness +10, Money -5");
             p->social += 10;
             p->happiness += 10;
             p->money -= 5;
             break;
 
         case 3:
-            printf("Unexpected car repair! Money -20, Happiness -5\n");
+            println("Unexpected car repair! Money -20, Happiness -5");
             p->money -= 20;
             p->happiness -= 5;
             break;
 
         case 4:
-            printf("You exercised and ate healthy today. Health +10, Happiness +5\n");
+            println("You exercised and ate healthy today. Health +10, Happiness +5");
             p->health += 10;
             p->happiness += 5;
             break;
@@ -62,15 +63,15 @@ void randomEvent(Player *p) {
 void chooseAction(Player *p) {
     int choice;
 
-    printf("\nWhat do you want to do today?\n");
-    printf("1. Work\n");
-    printf("2. Relax\n");
-    printf("3. Exercise\n");
-    printf("4. Socialize\n");
-    printf("5. Look for a job\n");
-    printf("6. Buy a house\n");
-    printf("7. Have a child\n");
-    printf("8. Save game\n");
+    lnprintln("What do you want to do today?");
+    println("1. Work");
+    println("2. Relax");
+    println("3. Exercise");
+    println("4. Socialize");
+    println("5. Look for a job");
+    println("6. Buy a house");
+    println("7. Have a child");
+    println("8. Save game");
 
     scanf("%d", &choice);
 
@@ -80,9 +81,9 @@ void chooseAction(Player *p) {
 
             if (strcmp(p->job, "Unemployed") == 0 ||
                 strcmp(p->job, "Retired") == 0) {
-                printf("You cannot work.\n");
+                println("You cannot work.");
             } else {
-                printf("You worked at your job. Money +50, Happiness -10, Health -5\n");
+                println("You worked at your job. Money +50, Happiness -10, Health -5");
                 p->money += 50;
                 p->happiness -= 10;
                 p->health -= 5;
@@ -91,7 +92,7 @@ void chooseAction(Player *p) {
 
         case 2:
             clearScreen();
-            printf("You relaxed. Happiness +15, Health +5\n");
+            println("You relaxed. Happiness +15, Health +5");
             p->happiness += 15;
             p->health += 5;
             p->social -= 5;
@@ -99,14 +100,14 @@ void chooseAction(Player *p) {
 
         case 3:
             clearScreen();
-            printf("You exercised. Health +15, Happiness +5\n");
+            println("You exercised. Health +15, Happiness +5");
             p->health += 15;
             p->happiness += 5;
             break;
 
         case 4:
             clearScreen();
-            printf("You socialized. Social +20, Happiness +10, Money -10\n");
+            println("You socialized. Social +20, Happiness +10, Money -10");
             p->social += 20;
             p->happiness += 10;
             p->money -= 10;
@@ -117,10 +118,10 @@ void chooseAction(Player *p) {
 
             int jobChoice;
 
-            printf("Choose a job:\n");
-            printf("1. Engineer (Money +70/day)\n");
-            printf("2. Artist (Money +30/day, Happiness +10)\n");
-            printf("3. Teacher (Money +40/day, Social +10)\n");
+            println("Choose a job:");
+            println("1. Engineer (Money +70/day)");
+            println("2. Artist (Money +30/day, Happiness +10)");
+            println("3. Teacher (Money +40/day, Social +10)");
 
             scanf("%d", &jobChoice);
 
@@ -138,7 +139,7 @@ void chooseAction(Player *p) {
                     break;
 
                 default:
-                    printf("Invalid choice.\n");
+                    println("Invalid choice.");
                     break;
             }
             break;
@@ -148,14 +149,14 @@ void chooseAction(Player *p) {
             clearScreen();
 
             if (!p->ownsHouse && p->money >= 100) {
-                printf("You bought a house! Money -100, Happiness +20\n");
+                println("You bought a house! Money -100, Happiness +20");
                 p->ownsHouse = true;
                 p->money -= 100;
                 p->happiness += 20;
             } else if (p->ownsHouse) {
-                printf("You already own a house.\n");
+                println("You already own a house.");
             } else {
-                printf("Not enough money to buy a house.\n");
+                println("Not enough money to buy a house.");
             }
             break;
 
@@ -163,13 +164,13 @@ void chooseAction(Player *p) {
             clearScreen();
 
             if (p->married) {
-                printf("You had a child! Happiness +20, Social +10, Money -20\n");
+                println("You had a child! Happiness +20, Social +10, Money -20");
                 p->children++;
                 p->happiness += 20;
                 p->social += 10;
                 p->money -= 20;
             } else {
-                printf("You must be married to have a child.\n");
+                println("You must be married to have a child.");
             }
             break;
         
@@ -180,7 +181,7 @@ void chooseAction(Player *p) {
 
         default:
             clearScreen();
-            printf("You did nothing today.\n");
+            println("You did nothing today.");
             break;
     }
 
@@ -192,12 +193,12 @@ int main(int argc, char **argv) {
 
     Player player;
 
-    if (!loadGame(&player)) {
-        printf("No save found. Creating new player!\n");
+    if (!loadGame(&player) || !isAlive(&player) || player.age > 100) {
+        println("No save found. Creating new player!");
         if (argc > 1) {
             snprintf(playerName, sizeof(playerName), "%s", argv[1]);
         } else {
-            printf("Enter your name: ");
+            print("Enter your name: ");
 
             if (scanf("%99s", playerName) != 1) {
                 return 1;
@@ -205,6 +206,7 @@ int main(int argc, char **argv) {
         }
 
         player = createPlayer(playerName);
+        saveGame(&player);
     }
 
     srand((unsigned int)time(NULL));
@@ -216,25 +218,28 @@ int main(int argc, char **argv) {
         chooseAction(&player);
 
         if (player.age >= 65 && !player.retired) {
-            printf("You have reached retirement age. You are now retired.\n");
+            println("You have reached retirement age. You are now retired.");
             player.retired = true;
             strcpy(player.job, "Retired");
         }
 
         player.age++;
-        saveGame(&player);
+
+        if (isAlive(&player) && player.age <= 100) {
+            saveGame(&player);
+        }
     }
 
-    printf("\nGame Over! %s lived until age %d.\n",
-           player.name, player.age);
+    deleteSave();
 
-    printf("Final Stats: Happiness %d, Health %d, Money $%d, Social %d, Children %d, House %s\n",
-           player.happiness,
-           player.health,
-           player.money,
-           player.social,
-           player.children,
-           player.ownsHouse ? "Yes" : "No");
+    println("\nGame Over! ", player.name, " lived until age ", player.age, ".");
+    println("You lived until age ", player.age, ".");
 
+    println("Final Stats: Happiness: ", player.happiness);
+    println("Health: ", player.health);
+    println("Money: ", player.money);
+    println("Social: ", player.social);
+    println("Children: ", player.children);
+    println("House: ", player.ownsHouse ? "Yes" : "No");
     return 0;
 }

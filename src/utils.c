@@ -22,6 +22,31 @@
     #define MKDIR(path) mkdir(path, 0755)
 #endif
 
+static void createDirectoryPath(char *path) {
+    char *start = path;
+
+    #ifdef _WIN32
+        if (path[1] == ':' && (path[2] == '\\' || path[2] == '/')) {
+            start = path + 3;
+        }
+    #else
+        if (path[0] == '/') {
+            start = path + 1;
+        }
+    #endif
+
+    for (char *cursor = start; *cursor != '\0'; cursor++) {
+        if (*cursor == '/' || *cursor == '\\') {
+            char separator = *cursor;
+            *cursor = '\0';
+            (void)MKDIR(path);
+            *cursor = separator;
+        }
+    }
+
+    (void)MKDIR(path);
+}
+
 void getSavePath(char *path, size_t size) {
     const char *home;
 
@@ -54,7 +79,7 @@ void getSavePath(char *path, size_t size) {
         }
     #endif
 
-    (void)MKDIR(path);
+    createDirectoryPath(path);
 }
 
 void clearScreen(void) {

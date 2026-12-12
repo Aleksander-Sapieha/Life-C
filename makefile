@@ -19,11 +19,11 @@ all: windows linux
 
 windows:
 	@mkdir -p build-windows
-	@${CW} ${CSRC} -std=c23 -o ${COUTW}
+	@${CW} ${CSRC} -std=c23 -I/usr/local/include -o ${COUTW}
 
 linux:
 	@mkdir -p build-linux
-	@${C} ${CSRC} -std=c23 -o ${COUTL}
+	@${C} ${CSRC} -std=c23 -I/usr/local/include -o ${COUTL}
 
 clean:
 	@rm -rf build-windows

@@ -13,6 +13,7 @@
 // Standard headers
 #include <stdio.h>
 #include <string.h>
+#include <sourceguy/print.h>
 
 Player createPlayer(const char *name) {
     Player p;
@@ -33,19 +34,19 @@ Player createPlayer(const char *name) {
 }
 
 void showStatus(Player *p) {
-    printf("Life: C Edition v1.0.0");
-    printf("\n--- Status ---\n");
-    printf("Name: %s\n", p->name);
-    printf("Age: %d\n", p->age);
-    printf("Health: %d\n", p->health);
-    printf("Happiness: %d\n", p->happiness);
-    printf("Money: $%d\n", p->money);
-    printf("Social: %d\n", p->social);
-    printf("Job: %s\n", p->job);
-    printf("Married: %s\n", p->married ? "Yes" : "No");
-    printf("Children: %d\n", p->children);
-    printf("Owns House: %s\n", p->ownsHouse ? "Yes" : "No");
-    printf("Retired: %s\n", p->retired ? "Yes" : "No");
+    println("Life: C Edition v1.0.0");
+    lnprintln("--- Status ---");
+    println("Name: ", p->name);
+    println("Age: ", p->age);
+    println("Health: ", p->health);
+    println("Happiness: ", p->happiness);
+    println("Money: $", p->money);
+    println("Social: ", p->social);
+    println("Job: ", p->job);
+    println("Married: ", p->married ? "Yes" : "No");
+    println("Children: ", p->children);
+    println("Owns House: ", p->ownsHouse ? "Yes" : "No");
+    println("Retired: ", p->retired ? "Yes" : "No");
 }
 
 bool isAlive(Player *p) {

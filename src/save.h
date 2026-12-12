@@ -19,4 +19,6 @@ void saveGame(Player *player);
 
 bool loadGame(Player *player);
 
+void deleteSave(void);
+
 #endif
