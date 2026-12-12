@@ -25,35 +25,44 @@
 
 void randomEvent(Player *p) {
     int event = rand() % 5;
-
     switch (event) {
         case 0:
-            println("You found a small gift! Money +10, Happiness +5");
+            set_color(TERMINAL_COLOR_GREEN);
+            lnprintln("You found a small gift! Money +10, Happiness +5");
+            set_color(TERMINAL_COLOR_DEFAULT);
             p->money += 10;
             p->happiness += 5;
             break;
 
         case 1:
-            println("You caught a cold. Health -10, Happiness -5");
+            set_color(TERMINAL_COLOR_RED);
+            lnprintln("You caught a cold. Health -10, Happiness -5");
+            set_color(TERMINAL_COLOR_DEFAULT);
             p->health -= 10;
             p->happiness -= 5;
             break;
 
         case 2:
-            println("Your friend invited you out. Social +10, Happiness +10, Money -5");
+            set_color(TERMINAL_COLOR_GREEN);
+            lnprintln("Your friend invited you out. Social +10, Happiness +10, Money -5");
+            set_color(TERMINAL_COLOR_DEFAULT);
             p->social += 10;
             p->happiness += 10;
             p->money -= 5;
             break;
 
         case 3:
-            println("Unexpected car repair! Money -20, Happiness -5");
+            set_color(TERMINAL_COLOR_RED);
+            lnprintln("Unexpected car repair! Money -20, Happiness -5");
+            set_color(TERMINAL_COLOR_DEFAULT);
             p->money -= 20;
             p->happiness -= 5;
             break;
 
         case 4:
-            println("You exercised and ate healthy today. Health +10, Happiness +5");
+            set_color(TERMINAL_COLOR_GREEN);
+            lnprintln("You exercised and ate healthy today. Health +10, Happiness +5");
+            set_color(TERMINAL_COLOR_DEFAULT);
             p->health += 10;
             p->happiness += 5;
             break;
@@ -234,7 +243,7 @@ int main(int argc, char **argv) {
 
     while (isAlive(&player) && player.age <= 100) {
         showStatus(&player);
-
+        println("");
         randomEvent(&player);
         chooseAction(&player);
 
