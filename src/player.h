@@ -1,9 +1,13 @@
+/*
+**  File: Life-C/src/player.h
+**  Creator: Aleksander Sapieha (sourceguy68@gmail.com)
+**
+**  Contributors:
+**  Aleksander Sapieha (sourceguy68@gmail.com)
+*/
+
 #ifndef _PLAYER_H
 #define _PLAYER_H
-
-// Standard headers
-#include <stdlib.h>
-#include <stdbool.h>
 
 typedef struct {
     char name[100];

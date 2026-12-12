@@ -1,3 +1,11 @@
+/*
+**  File: Life-C/src/utils.c
+**  Creator: Aleksander Sapieha (sourceguy68@gmail.com)
+**
+**  Contributors:
+**  Aleksander Sapieha (sourceguy68@gmail.com)
+*/
+
 // Custom headers
 #include "utils.h"
 

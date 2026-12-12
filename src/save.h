@@ -1,3 +1,11 @@
+/*
+**  File: Life-C/src/save.h
+**  Creator: Aleksander Sapieha (sourceguy68@gmail.com)
+**
+**  Contributors:
+**  Aleksander Sapieha (sourceguy68@gmail.com)
+*/
+
 #ifndef _SAVE_H
 #define _SAVE_H
 
