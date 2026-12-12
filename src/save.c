@@ -1,12 +1,12 @@
+// Custom headers
 #include "player.h"
 #include "utils.h"
 #include "save.h"
 
-#include <stdlib.h>
+// Standard headers
 #include <stdio.h>
 #include <stddef.h>
-
-
+#include <stdlib.h>
 
 void saveGame(Player *player) {
     char directory[1024];
@@ -14,11 +14,11 @@ void saveGame(Player *player) {
 
     getSavePath(directory, sizeof(directory));
 
-#ifdef _WIN32
-    snprintf(path, sizeof(path), "%s\\save.dat", directory);
-#else
-    snprintf(path, sizeof(path), "%s/save.dat", directory);
-#endif
+    #ifdef _WIN32
+        snprintf(path, sizeof(path), "%s\\save.dat", directory);
+    #else
+        snprintf(path, sizeof(path), "%s/save.dat", directory);
+    #endif
 
     FILE *file = fopen(path, "wb");
 
@@ -37,11 +37,11 @@ bool loadGame(Player *player) {
 
     getSavePath(directory, sizeof(directory));
 
-#ifdef _WIN32
-    snprintf(path, sizeof(path), "%s\\save.dat", directory);
-#else
-    snprintf(path, sizeof(path), "%s/save.dat", directory);
-#endif
+    #ifdef _WIN32
+        snprintf(path, sizeof(path), "%s\\save.dat", directory);
+    #else
+        snprintf(path, sizeof(path), "%s/save.dat", directory);
+    #endif
 
     FILE *file = fopen(path, "rb");
 

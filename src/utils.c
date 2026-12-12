@@ -1,36 +1,52 @@
+// Custom headers
 #include "utils.h"
 
+// Standard headers
 #include <stddef.h>
 #include <stdlib.h>
 #include <stdio.h>
 
 #ifdef _WIN32
-#include <direct.h>
-#define MKDIR(path) _mkdir(path)
+    #include <direct.h>
+    #define MKDIR(path) _mkdir(path)
 #else
-#define MKDIR(path) mkdir(path, 0755)
+    #include <sys/stat.h>
+    #define MKDIR(path) mkdir(path, 0755)
 #endif
 
 void getSavePath(char *path, size_t size) {
     const char *home;
 
-#ifdef _WIN32
-    home = getenv("LOCALAPPDATA");
-    if (home == NULL) home = getenv("USERPROFILE");
-
-    snprintf(path, size, "%s\\LifeSim", home);
-#else
-    home = getenv("XDG_DATA_HOME");
-
-    if (home != NULL && home[0] != '\0') {
-        snprintf(path, size, "%s/life-c", home);
-    } else {
-        home = getenv("HOME");
-        snprintf(path, size, "%s/.local/share/life-c", home);
+    if (path == NULL || size == 0) {
+        return;
     }
-#endif
 
-    MKDIR(path);
+    path[0] = '\0';
+
+    #ifdef _WIN32
+        home = getenv("LOCALAPPDATA");
+        if (home == NULL) home = getenv("USERPROFILE");
+        if (home == NULL || home[0] == '\0') home = ".";
+
+        (void)snprintf(path, size, "%s\\LifeSim", home);
+    #else
+        home = getenv("XDG_DATA_HOME");
+
+        if (home != NULL && home[0] != '\0') {
+            (void)snprintf(path, size, "%s/life-c", home);
+        } else {
+            home = getenv("HOME");
+            if (home == NULL || home[0] == '\0') home = ".";
+
+            if (home[0] == '.' && home[1] == '\0') {
+                (void)snprintf(path, size, "./.local/share/life-c");
+            } else {
+                (void)snprintf(path, size, "%s/.local/share/life-c", home);
+            }
+        }
+    #endif
+
+    (void)MKDIR(path);
 }
 
 void clearScreen(void) {

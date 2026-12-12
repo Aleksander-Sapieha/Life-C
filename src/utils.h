@@ -1,17 +1,16 @@
 #ifndef _UTILS_H
 #define _UTILS_H
 
-#ifdef _WIN64
-#define CLEAR "cls"
+#ifdef _WIN32
+    #define CLEAR "cls"
 #else
 #define CLEAR "clear"
-#endif // _WIN64
+#endif // _WIN32
 
+// Standard headers
 #include <stddef.h>
 
 void getSavePath(char *path, size_t size);
-
-#define SAVE_PATH getSavePath()
 
 void clearScreen(void);
 

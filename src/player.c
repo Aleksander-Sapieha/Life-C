@@ -1,6 +1,7 @@
+// Custom headers
 #include "player.h"
 
-#include <stdbool.h>
+// Standard headers
 #include <stdio.h>
 #include <string.h>
 

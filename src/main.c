@@ -7,15 +7,16 @@
 **  Aleksander Sapieha (sourceguy68@gmail.com)
 */
 
+// Custom headers
 #include "player.h"
+#include "save.h"
 #include "utils.h"
 
+// Standard headers
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
 #include <string.h>
 #include <time.h>
-#include <sys/stat.h>
 
 
 

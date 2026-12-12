@@ -1,12 +1,11 @@
 #ifndef _SAVE_H
 #define _SAVE_H
 
+// Custom headers
 #include "player.h"
 
-#include <stdlib.h>
+// Standard headers
 #include <stdio.h>
-
-FILE *sav;
 
 void saveGame(Player *player);
 

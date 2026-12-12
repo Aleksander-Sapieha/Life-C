@@ -1,6 +1,8 @@
 #ifndef _PLAYER_H
 #define _PLAYER_H
 
+// Standard headers
+#include <stdlib.h>
 #include <stdbool.h>
 
 typedef struct {
