@@ -187,17 +187,21 @@ void chooseAction(Player *p) {
     clampStats(p);
 }
 
-int main(void) {
+int main(int argc, char **argv) {
     char playerName[100];
 
     Player player;
 
     if (!loadGame(&player)) {
         printf("No save found. Creating new player!\n");
-        printf("Enter your name: ");
+        if (argc > 1) {
+            snprintf(playerName, sizeof(playerName), "%s", argv[1]);
+        } else {
+            printf("Enter your name: ");
 
-        if (scanf("%99s", playerName) != 1) {
-            return 1;
+            if (scanf("%99s", playerName) != 1) {
+                return 1;
+            }
         }
 
         player = createPlayer(playerName);
