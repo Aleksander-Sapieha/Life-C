@@ -12,7 +12,7 @@
 #ifdef _WIN32
     #define CLEAR "cls"
 #else
-#define CLEAR "clear"
+    #define CLEAR "clear"
 #endif // _WIN32
 
 // Standard headers

@@ -15,7 +15,6 @@
 #include <stdio.h>
 #include <stddef.h>
 #include <string.h>
-#include <sourceguy/print.h>
 
 static bool validPlayer(const Player *player) {
     return memchr(player->name, '\0', sizeof(player->name)) != NULL &&
@@ -50,7 +49,7 @@ void saveGame(Player *player) {
     FILE *file = fopen(path, "wb");
 
     if (file == NULL) {
-        errorln("Save failed");
+        fprintf(stderr, "Save failed\n");
         return;
     }
 
@@ -70,7 +69,7 @@ void saveGame(Player *player) {
 
     int closeResult = fclose(file);
     if (result < 0 || closeResult != 0) {
-        errorln("Save failed");
+        fprintf(stderr, "Save failed\n");
     }
 }
 

@@ -17,52 +17,41 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#include <sourceguy/print.h>
-#include <sourceguy/terminal.h>
-#include <sourceguy/input.h>
 
-
+void clear_terminal() {
+    printf("\033[H\033[J");
+}
 
 void randomEvent(Player *p) {
     int event = rand() % 5;
     switch (event) {
         case 0:
-            set_color(TERMINAL_COLOR_GREEN);
-            lnprintln("You found a small gift! Money +10, Happiness +5");
-            set_color(TERMINAL_COLOR_DEFAULT);
+            puts("\nYou found a small gift! Money +10, Happiness +5");
             p->money += 10;
             p->happiness += 5;
             break;
 
         case 1:
-            set_color(TERMINAL_COLOR_RED);
-            lnprintln("You caught a cold. Health -10, Happiness -5");
-            set_color(TERMINAL_COLOR_DEFAULT);
+            puts("\nYou caught a cold. Health -10, Happiness -5");
             p->health -= 10;
             p->happiness -= 5;
             break;
 
         case 2:
-            set_color(TERMINAL_COLOR_GREEN);
-            lnprintln("Your friend invited you out. Social +10, Happiness +10, Money -5");
-            set_color(TERMINAL_COLOR_DEFAULT);
+            puts("\nYour friend invited you out. Social +10, Happiness +10, Money -5");
             p->social += 10;
             p->happiness += 10;
             p->money -= 5;
             break;
 
         case 3:
-            set_color(TERMINAL_COLOR_RED);
-            lnprintln("Unexpected car repair! Money -20, Happiness -5");
-            set_color(TERMINAL_COLOR_DEFAULT);
+            puts("\nUnexpected car repair! Money -20, Happiness -5");
             p->money -= 20;
             p->happiness -= 5;
             break;
 
         case 4:
-            set_color(TERMINAL_COLOR_GREEN);
-            lnprintln("You exercised and ate healthy today. Health +10, Happiness +5");
-            set_color(TERMINAL_COLOR_DEFAULT);
+            puts("\nYou exercised and ate healthy today. Health +10, Happiness +5");
             p->health += 10;
             p->happiness += 5;
             break;
@@ -73,17 +62,17 @@ void randomEvent(Player *p) {
 
 void chooseAction(Player *p) {
     char choice;
-    lnprintln("What do you want to do today?");
-    println("1. Work");
-    println("2. Relax");
-    println("3. Exercise");
-    println("4. Socialize");
-    println("5. Look for a job");
-    println("6. Buy a house");
-    println("7. Have a child");
-    println("8. Save game");
+    puts("\nWhat do you want to do today?");
+    puts("1. Work");
+    puts("2. Relax");
+    puts("3. Exercise");
+    puts("4. Socialize");
+    puts("5. Look for a job");
+    puts("6. Buy a house");
+    puts("7. Have a child");
+    puts("8. Save game");
 
-    choice = *get_input("> ");
+    scanf(" %c", &choice);
 
     switch (choice) {
         case '1':
@@ -91,46 +80,36 @@ void chooseAction(Player *p) {
 
             if (strcmp(p->job, "Unemployed") == 0 ||
                 strcmp(p->job, "Retired") == 0) {
-                set_color(TERMINAL_COLOR_RED);
-                println("You cannot work.");
-                set_color(TERMINAL_COLOR_DEFAULT);
+                puts("You cannot work.");
             } else {
-                set_color(TERMINAL_COLOR_GREEN);
-                println("You worked at your job. Money +50, Happiness -10, Health -5");
+                puts("You worked at your job. Money +50, Happiness -10, Health -5");
                 p->money += 50;
                 p->happiness -= 10;
                 p->health -= 5;
-                set_color(TERMINAL_COLOR_DEFAULT);
             }
             break;
 
         case '2':
             clear_terminal();
-            set_color(TERMINAL_COLOR_GREEN);
-            println("You relaxed. Happiness +15, Health +5");
+            puts("You relaxed. Happiness +15, Health +5");
             p->happiness += 15;
             p->health += 5;
             p->social -= 5;
-            set_color(TERMINAL_COLOR_DEFAULT);
             break;
 
         case '3':
             clear_terminal();
-            set_color(TERMINAL_COLOR_GREEN);
-            println("You exercised. Health +15, Happiness +5");
+            puts("You exercised. Health +15, Happiness +5");
             p->health += 15;
             p->happiness += 5;
-            set_color(TERMINAL_COLOR_DEFAULT);
             break;
 
         case '4':
             clear_terminal();
-            set_color(TERMINAL_COLOR_GREEN);
-            println("You socialized. Social +20, Happiness +10, Money -10");
+            puts("You socialized. Social +20, Happiness +10, Money -10");
             p->social += 20;
             p->happiness += 10;
             p->money -= 10;
-            set_color(TERMINAL_COLOR_DEFAULT);
             break;
 
         case '5': {
@@ -138,12 +117,12 @@ void chooseAction(Player *p) {
 
             char jobChoice;
 
-            println("Choose a job:");
-            println("1. Engineer (Money +70/day)");
-            println("2. Artist (Money +30/day, Happiness +10)");
-            println("3. Teacher (Money +40/day, Social +10)");
+            puts("Choose a job:");
+            puts("1. Engineer (Money +70/day)");
+            puts("2. Artist (Money +30/day, Happiness +10)");
+            puts("3. Teacher (Money +40/day, Social +10)");
 
-            jobChoice = *get_input("> ");
+            scanf(" %c", &jobChoice);
 
             switch (jobChoice) {
                 case '1':
@@ -159,7 +138,7 @@ void chooseAction(Player *p) {
                     break;
 
                 default:
-                    println("Invalid choice.");
+                    puts("Invalid choice.");
                     break;
             }
             break;
@@ -169,20 +148,14 @@ void chooseAction(Player *p) {
             clear_terminal();
 
             if (!p->ownsHouse && p->money >= 100) {
-                set_color(TERMINAL_COLOR_GREEN);
-                println("You bought a house! Money -100, Happiness +20");
+                puts("You bought a house! Money -100, Happiness +20");
                 p->ownsHouse = true;
                 p->money -= 100;
                 p->happiness += 20;
-                set_color(TERMINAL_COLOR_DEFAULT);
             } else if (p->ownsHouse) {
-                set_color(TERMINAL_COLOR_RED);
-                println("You already own a house.");
-                set_color(TERMINAL_COLOR_DEFAULT);
+                puts("You already own a house.");
             } else {
-                set_color(TERMINAL_COLOR_RED);
-                println("Not enough money to buy a house.");
-                set_color(TERMINAL_COLOR_DEFAULT);
+                puts("Not enough money to buy a house.");
             }
             break;
 
@@ -190,17 +163,13 @@ void chooseAction(Player *p) {
             clear_terminal();
 
             if (p->married) {
-                set_color(TERMINAL_COLOR_GREEN);
-                println("You had a child! Happiness +20, Social +10, Money -20");
+                puts("You had a child! Happiness +20, Social +10, Money -20");
                 p->children++;
                 p->happiness += 20;
                 p->social += 10;
                 p->money -= 20;
-                set_color(TERMINAL_COLOR_DEFAULT);
             } else {
-                set_color(TERMINAL_COLOR_RED);
-                println("You must be married to have a child.");
-                set_color(TERMINAL_COLOR_DEFAULT);
+                puts("You must be married to have a child.");
             }
             break;
         
@@ -211,7 +180,7 @@ void chooseAction(Player *p) {
 
         default:
             clear_terminal();
-            println("You did nothing today.");
+            puts("You did nothing today.");
             break;
     }
 
@@ -224,15 +193,13 @@ int main(int argc, char **argv) {
     Player player;
 
     if (!loadGame(&player) || !isAlive(&player) || player.age > 100) {
-        set_color(TERMINAL_COLOR_RED);
-        println("No save found.");
-        set_color(TERMINAL_COLOR_DEFAULT);
-        println("Creating new player!");
+        puts("No save found.");
+        puts("Creating new player!");
         if (argc > 1) {
-            snprintf(playerName, sizeof(playerName), "%s", argv[1]);
+            playerName = strdup(argv[1]);
         } else {
 
-            playerName = get_input("Enter your name: ");
+            scanf("%ms", &playerName);
         }
 
         player = createPlayer(playerName);
@@ -243,12 +210,12 @@ int main(int argc, char **argv) {
 
     while (isAlive(&player) && player.age <= 100) {
         showStatus(&player);
-        println("");
+        puts("");
         randomEvent(&player);
         chooseAction(&player);
 
         if (player.age >= 65 && !player.retired) {
-            println("You have reached retirement age. You are now retired.");
+            puts("You have reached retirement age. You are now retired.");
             player.retired = true;
             strcpy(player.job, "Retired");
         }
@@ -261,17 +228,15 @@ int main(int argc, char **argv) {
     }
 
     deleteSave();
-    set_color(TERMINAL_COLOR_RED);
-    println("\nGame Over! ");
-    set_color(TERMINAL_COLOR_DEFAULT);
-    println("You lived until age ", player.age, ".");
+    puts("\nGame Over! ");
+    printf("You lived until age %d.\n", player.age);
 
-    println("Final Stats: ");
-    println("Happiness: ", player.happiness);
-    println("Health: ", player.health);
-    println("Money: ", player.money);
-    println("Social: ", player.social);
-    println("Children: ", player.children);
-    println("House: ", player.ownsHouse ? "Yes" : "No");
+    puts("Final Stats: ");
+    printf("Happiness: %d\n", player.happiness);
+    printf("Health: %d\n", player.health);
+    printf("Money: %d\n", player.money);
+    printf("Social: %d\n", player.social);
+    printf("Children: %d\n", player.children);
+    printf("House: %s\n", player.ownsHouse ? "Yes" : "No");
     return 0;
 }
